@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NextGen: Find Your Strengths and Build Your Skills</title>
+<meta name="claude:search" content="NextGen is a website for teenagers to discover their strengths with a short quiz, then follow a step-by-step skill-building roadmap with checklists, badges and a streak. Four tracks: Builder, Thinker, Creator and Connector. Looks like a clean, colorful learning app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5ff;--card:#fff;--text:#1d1b2e;--muted:#5d5a75;--accent:#6c4cf1;--on:#fff;--line:#dcd8f5;--ok:#1f9d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122a;--card:#1f1c3d;--text:#f0eeff;--muted:#b0acd0;--accent:#9b85ff;--on:#14122a;--line:#37335f;--ok:#4cd9a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14122a;--card:#1f1c3d;--text:#f0eeff;--muted:#b0acd0;--accent:#9b85ff;--on:#14122a;--line:#37335f;--ok:#4cd9a0;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:600px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.brand{font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
+nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px}
+nav button{flex:1;white-space:nowrap;background:transparent;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+h1{font-size:1.9rem;line-height:1.15;margin:0 0 8px}
+h2{font-size:1.3rem;margin:0 0 6px}
+h3{font-size:1rem;margin:0 0 4px}
+p{margin:0 0 10px}
+.m{color:var(--muted)}
+.btn{background:var(--accent);color:var(--on);border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin:0 0 10px;font:inherit;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--accent);outline:none}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tr{text-align:left;background:var(--card);color:var(--text);border:1.5px solid var(--line);border-radius:14px;padding:14px;font:inherit;cursor:pointer}
+.tr b{display:block;font-size:1.05rem}
+.tr span{font-size:.85rem;color:var(--muted)}
+.tr.on{border-color:var(--accent)}
+.step{border-top:1px solid var(--line);padding:12px 0}
+.step:first-of-type{border-top:0}
+label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.done{text-decoration:line-through;color:var(--muted)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.bd{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.85rem;opacity:.4}
+.bd.got{opacity:1;border-color:var(--ok)}
+.stats{display:flex;gap:10px}
+.stats div{flex:1;text-align:center;background:var(--bg);border-radius:12px;padding:10px}
+.stats b{display:block;font-size:1.3rem}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:20px}
+:root{--g1:#efe9ff;--g2:#ffe3f3;--g3:#dff4ff;--card:rgba(255,255,255,.72);--pa:#6c4cf1;--pb:#e0368f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#171233;--g2:#2a1646;--g3:#0f2540;--card:rgba(34,29,72,.62);--pa:#b9a6ff;--pb:#ff8ad4}}
+:root[data-theme="dark"]{--g1:#171233;--g2:#2a1646;--g3:#0f2540;--card:rgba(34,29,72,.62);--pa:#b9a6ff;--pb:#ff8ad4}
+body{background:linear-gradient(125deg,var(--g1),var(--g2),var(--g3),var(--g1));background-size:300% 300%;animation:bg 20s ease infinite;min-height:100vh}
+body::before,body::after{content:"";position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1;pointer-events:none;animation:fl 14s ease-in-out infinite alternate}
+body::before{top:-80px;left:-90px;background:#ff7ad9}
+body::after{bottom:-90px;right:-80px;background:#3ec9ff;animation-delay:-7s}
+header>svg:nth-of-type(2){display:none}
+.logo{filter:drop-shadow(0 6px 10px rgba(124,92,255,.45));animation:fl2 3.2s ease-in-out infinite}
+.star{transform-origin:37px 11px;animation:tw 2s ease-in-out infinite}
+.brand{font-size:1.6rem;background:linear-gradient(90deg,var(--pa),var(--pb));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{background:linear-gradient(90deg,var(--pa),var(--pb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(90,60,210,.14);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(90,60,210,.22)}
+#app>*{animation:up .5s cubic-bezier(.2,.7,.3,1) backwards}
+#app>*:nth-child(2){animation-delay:.07s}#app>*:nth-child(3){animation-delay:.14s}#app>*:nth-child(4){animation-delay:.21s}#app>*:nth-child(5){animation-delay:.28s}
+#app.still>*{animation:none}
+.btn,.opt,.tr,nav button{position:relative;overflow:hidden;transition:transform .15s,box-shadow .25s,border-color .25s,background .25s}
+.btn{background:linear-gradient(135deg,#7c5cff,#ff6ec7);color:#fff;box-shadow:0 8px 20px rgba(124,92,255,.38)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(124,92,255,.5)}
+.btn.alt{background:var(--card);color:var(--pa);box-shadow:none}
+.btn:active,.opt:active,.tr:active,nav button:active{transform:scale(.95)}
+.opt{background:var(--card)}
+.opt:hover{transform:translateX(5px);border-color:var(--pa);box-shadow:0 6px 16px rgba(124,92,255,.2)}
+.tr:hover{transform:translateY(-4px);border-color:var(--pa);box-shadow:0 12px 24px rgba(124,92,255,.25)}
+nav button{background:var(--card)}
+nav button.on{background:linear-gradient(135deg,#7c5cff,#ff6ec7);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(124,92,255,.4)}
+.bar{height:10px}
+.bar i{background:linear-gradient(90deg,#7c5cff,#ff6ec7,#ffd166);transition:width .6s cubic-bezier(.2,.7,.3,1)}
+.bd.got{background:linear-gradient(135deg,rgba(124,92,255,.18),rgba(255,110,199,.18));animation:pop .5s}
+.still .bd.got{animation:none}
+.stats div{background:var(--card);border:1px solid var(--line)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+.pt{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:99;animation:burst .7s ease-out forwards}
+@keyframes bg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes fl{to{transform:translate(70px,90px) scale(1.25)}}
+@keyframes fl2{50%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes tw{50%{transform:scale(1.35) rotate(20deg);opacity:.8}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes pop{40%{transform:scale(1.18)}}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+@keyframes burst{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0)}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+:root{--g1:#dcc9ff;--g2:#ffbfe3;--g3:#b4e6ff;--pa:#5a38e8;--pb:#d41f85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#1f1058;--g2:#52146f;--g3:#08407a;--pa:#c4b3ff;--pb:#ff8fd8}}
+:root[data-theme="dark"]{--g1:#1f1058;--g2:#52146f;--g3:#08407a;--pa:#c4b3ff;--pb:#ff8fd8}
+body::before,body::after{width:430px;height:430px;opacity:.75}
+body::before{background:#ff4fc3}
+body::after{background:#2fb8ff}
+.logo{width:56px;height:56px;filter:drop-shadow(0 0 14px rgba(255,110,199,.8))}
+.brand{font-size:2rem;font-weight:900}
+h1{font-size:2.3rem;font-weight:900;line-height:1.08}
+h2{font-weight:800;background:linear-gradient(90deg,var(--pa),var(--pb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border:1.5px solid rgba(124,92,255,.4);box-shadow:0 14px 40px rgba(110,70,240,.3),0 0 0 1px rgba(255,255,255,.08) inset}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 48px rgba(110,70,240,.42)}
+.btn{background:linear-gradient(120deg,#6a4bff,#c04ee6,#ff5fa8,#ff9a5a);background-size:200% 100%;font-weight:800;padding:14px 22px;box-shadow:0 10px 28px rgba(255,95,168,.5);animation:glow 2.4s ease-in-out infinite}
+.btn:hover{background-position:100% 0;transform:translateY(-3px) scale(1.04);box-shadow:0 16px 36px rgba(255,95,168,.7)}
+.btn.alt{border:2px solid var(--pa);animation:none;font-weight:700}
+.btn.alt:hover{background:rgba(124,92,255,.15)}
+nav button{font-weight:600;border-width:2px}
+nav button.on{background:linear-gradient(120deg,#6a4bff,#ff5fa8);box-shadow:0 8px 22px rgba(255,95,168,.6)}
+.opt{border-width:2px;font-weight:500}
+.opt:hover{transform:translateX(9px);background:linear-gradient(90deg,rgba(124,92,255,.22),rgba(255,110,199,.18));box-shadow:0 8px 22px rgba(124,92,255,.35)}
+.tr{border-width:2px}
+.tr:hover{transform:translateY(-7px) scale(1.04);box-shadow:0 18px 34px rgba(255,95,168,.35)}
+.tr.on{box-shadow:0 0 0 3px rgba(255,110,199,.5),0 14px 30px rgba(124,92,255,.35)}
+.bar{height:13px}
+.bar i{box-shadow:0 0 14px rgba(255,110,199,.9)}
+.bd.got{box-shadow:0 0 16px rgba(255,110,199,.55);font-weight:700}
+.stats b{font-size:1.7rem;font-weight:900;color:var(--pa)}
+.rip{background:rgba(255,255,255,.8)}
+.pt{width:12px;height:12px;box-shadow:0 0 10px currentColor}
+@keyframes glow{50%{box-shadow:0 12px 38px rgba(255,95,168,.8)}}
+:root:root:root{--bg:#05040d;--card:rgba(14,12,38,.74);--text:#eef0ff;--muted:#a8acd6;--accent:#8b5cf6;--on:#fff;--line:rgba(130,120,255,.3);--ok:#34d399;--g1:#04030c;--g2:#150b3d;--g3:#05204a;--pa:#a78bfa;--pb:#38bdf8;color-scheme:dark}
+body::before,body::after{opacity:.55}
+body::before{background:#7c3aed}
+body::after{background:#2563eb}
+header>svg:not(.logo2){display:none}
+.logo2{width:56px;height:56px;filter:drop-shadow(0 0 14px rgba(99,102,241,.9));animation:fl2 3.2s ease-in-out infinite}
+main{position:relative}
+main::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(139,92,246,.1) 1px,transparent 1px) 0 0/38px 38px,linear-gradient(90deg,rgba(139,92,246,.1) 1px,transparent 1px) 0 0/38px 38px;-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 35%,#000 25%,transparent 78%)}
+.card{position:relative;border:1.5px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 28px rgba(99,102,241,.16)}
+.card::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;background:linear-gradient(90deg,transparent,#8b5cf6,#38bdf8,transparent)}
+.card:hover{box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 36px rgba(99,102,241,.4)}
+.hero{padding:26px 20px;background:radial-gradient(circle at 88% 8%,rgba(56,189,248,.3),transparent 45%),radial-gradient(circle at 8% 95%,rgba(139,92,246,.42),transparent 50%),var(--card)}
+.hero h1{font-size:2.5rem}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#c7d2fe;border:1px solid var(--line);background:rgba(99,102,241,.18);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.stats3{display:flex;gap:10px;margin-top:20px}
+.stats3 div{flex:1;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(5,4,20,.55)}
+.stats3 b{display:block;font-size:1.7rem;font-weight:900;background:linear-gradient(90deg,var(--pa),var(--pb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats3 span{font-size:.8rem;color:var(--muted)}
+.feat{display:grid;gap:0}
+.ic{font-size:1.5rem;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(139,92,246,.4),rgba(56,189,248,.32));margin-bottom:8px}
+.btn{background:linear-gradient(120deg,#6d28d9,#4f46e5,#2563eb,#0ea5e9);background-size:200% 100%;box-shadow:0 10px 28px rgba(79,70,229,.55)}
+.btn:hover{box-shadow:0 16px 38px rgba(56,189,248,.5)}
+.btn.alt{background:var(--card);box-shadow:none}
+nav button.on{background:linear-gradient(120deg,#6d28d9,#2563eb);box-shadow:0 8px 22px rgba(79,70,229,.6)}
+.opt:hover{background:linear-gradient(90deg,rgba(139,92,246,.28),rgba(56,189,248,.2));box-shadow:0 8px 22px rgba(79,70,229,.4)}
+.tr:hover{box-shadow:0 18px 34px rgba(56,189,248,.3)}
+.tr.on{box-shadow:0 0 0 3px rgba(139,92,246,.55),0 14px 30px rgba(79,70,229,.4)}
+.bar{background:rgba(130,120,255,.2)}
+.bar i{background:linear-gradient(90deg,#7c3aed,#4f46e5,#38bdf8);box-shadow:0 0 14px rgba(56,189,248,.8)}
+.bd.got{background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(56,189,248,.22));box-shadow:0 0 16px rgba(99,102,241,.6)}
+.pt{box-shadow:0 0 10px currentColor}
+@keyframes glow{50%{box-shadow:0 12px 38px rgba(56,189,248,.7)}}
+#a{margin-right:18px;margin-bottom:14px}
+#b{margin-bottom:14px}
+#auth{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:12px}
+.sm{padding:9px 16px;font-size:.88rem}
+.av{width:36px;height:36px;border-radius:50%;border:2px solid var(--accent)}
+#autherr{color:#fca5a5;font-size:.88rem;margin:0 0 10px}
+</style>
+</head>
+<body>
+<main>
+<header><svg class="logo2" width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#4f46e5"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="#07061a"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="url(#ng)" stroke-width="3"/><path d="M14 35V13l20 22V13" fill="none" stroke="url(#ng)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle class="star" cx="37" cy="10" r="3" fill="#22d3ee"/></svg><svg class="logo" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".6" stop-color="#c04ee6"/><stop offset="1" stop-color="#ff6ec7"/></linearGradient></defs><rect width="48" height="48" rx="15" fill="url(#lg)"/><path d="M17 37V12h9.5a7.5 7.5 0 0 1 0 15H17" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path class="star" d="M37 5l1.9 4.4L43.3 11l-4.4 1.9L37 17.3l-1.9-4.4L30.7 11l4.4-1.6z" fill="#ffd166"/></svg>
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6dff"/><stop offset="1" stop-color="#4a2fd6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#g)"/><path d="M12 27 20 12l8 15" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="29" r="2.6" fill="#ffd166"/></svg>
+<span class="brand">NextGen</span>
+</header><div id="auth"></div><p id="autherr" hidden></p>
+<nav id="nav"></nav>
+<div id="app"></div>
+<footer>© NextGen · For ages 13+ · Progress is saved on this device.</footer>
+</main>
+<script>
+var T={
+B:{e:"🛠️",n:"Builder",tag:"You make things work.",d:"You love making things work and seeing real results. You learn by doing.",c:["Engineering or a skilled trade","Software or app development","Product design","A small business that makes or fixes things"],s:[
+["Learn the basics","Every builder starts by understanding how things work.",["Watch a beginner video on how a simple circuit works","Take apart an old gadget (ask first) and name 5 parts","Learn 5 hand tools and how to use them safely"]],
+["Make something","Your first project teaches more than ten videos.",["Build a small project: an LED circuit, a birdhouse or a simple web page","Write down what went wrong and fix it","Take photos of your build"]],
+["Level up","Harder projects are where skills really grow.",["Pick a harder project and plan the steps","Learn to read a basic manual or diagram","Ask a pro (shop teacher, mechanic, developer) one question"]],
+["Show it","Proof of your work opens doors.",["Make a photo album of your 3 best builds","Show it to someone and ask for feedback","Offer to fix or build something for a neighbor"]]]},
+K:{e:"🔍",n:"Thinker",tag:"You love figuring things out.",d:"You like understanding why things happen. Puzzles and patterns pull you in.",c:["Data, science or research","Medicine or health science","Finance, economics or investing","Cybersecurity or AI"],s:[
+["Ask questions","Great thinkers start with great questions.",["Write 10 questions you’re curious about","Pick one and find 3 different sources","Note where the sources disagree"]],
+["Learn the tools","Tools turn curiosity into answers.",["Make a simple chart in a spreadsheet","Start a free beginner course in coding or statistics","Learn to spot a misleading statistic"]],
+["Investigate","Real data beats guessing.",["Track something about your own life for a week","Find a pattern and explain it in 3 sentences","Test one idea with a mini experiment"]],
+["Share","Ideas only matter when others understand them.",["Explain your finding to a friend without jargon","Write a one-page summary","Try a science fair, quiz bowl or online challenge"]]]},
+C:{e:"🎨",n:"Creator",tag:"You bring ideas to life.",d:"You see possibilities others miss. Ideas, style and storytelling come naturally.",c:["Design, art or animation","Video, music or content creation","Writing, marketing or branding","Fashion, games or architecture"],s:[
+["Collect inspiration","Taste comes before skill.",["Save 10 works you love and note why","Copy a style for practice","Choose your tool: pencil, phone camera or a free design app"]],
+["Make daily","Small and often beats big and rare.",["Create something small 5 days in a row","Finish one piece completely","Remove one thing from it to make it stronger"]],
+["Find your voice","Repeating a theme reveals your style.",["Make 3 pieces on one theme","Ask 3 people what stands out","Try a format you’ve never used"]],
+["Share","Creating is only half the job.",["Show or post your best piece","Put 5 pieces together in a simple portfolio","Make something for a real person who needs it"]]]},
+P:{e:"🤝",n:"Connector",tag:"You bring people together.",d:"People trust you and you read a room well. You shine when leading or helping.",c:["Teaching, coaching or counseling","Sales, entrepreneurship or leadership","Healthcare or social work","Events, community or public speaking"],s:[
+["Listen","Great leaders listen first.",["Have a conversation where you mostly ask questions","Notice how people react to different tones","Write down what you learned about someone"]],
+["Speak up","Clear speaking is a skill you can train.",["Practice a 1-minute talk on something you like","Record yourself and watch it once","Share it with a friend"]],
+["Organize","Leadership is organizing people.",["Plan a small event or study session","Invite 3 people and set a time","Run it and ask for feedback"]],
+["Lead","Responsibility builds trust.",["Join or start a club or team","Help someone learn something","Take on one small responsibility and finish it"]]]}
+};
+var Q=[
+["It’s a free Saturday. What sounds best?",[["Working on a project with my hands","B"],["Reading or watching something that makes me think","K"],["Making something creative","C"],["Planning something with friends","P"]]],
+["A group project is starting. What do you do?",[["Start building the actual thing","B"],["Research the best approach","K"],["Come up with the big idea and the look","C"],["Get everyone organized and talking","P"]]],
+["Which compliment would feel best?",[["“You can fix anything.”","B"],["“You’re so smart.”","K"],["“That’s so original.”","C"],["“You make everyone feel welcome.”","P"]]],
+["Pick a superpower.",[["Build anything instantly","B"],["Know how everything works","K"],["Bring imagination to life","C"],["Understand how anyone feels","P"]]],
+["What kind of problem do you enjoy most?",[["A broken thing that needs fixing","B"],["A tricky puzzle with a hidden answer","K"],["A blank page with no rules","C"],["A person who needs help or direction","P"]]],
+["What would you want to be known for?",[["Making things that work and last","B"],["Discovering something new","K"],["Creating something people remember","C"],["Changing people’s lives for the better","P"]]],
+["Which school moment feels most like you?",[["Lab, shop or tech class","B"],["Solving a hard math or science problem","K"],["Art, drama, music or writing","C"],["Leading a team or presenting","P"]]]
+];
+var S={track:null,done:{},days:[]},view="home",qi=0,sc={B:0,K:0,C:0,P:0};
+var U=null;function key(){return "nextgen"+(U?":"+U.uid:"");}
+function load(){S={track:null,done:{},days:[]};try{var r=localStorage.getItem(key());if(r){S=JSON.parse(r);}}catch(e){}}
+load();
+function save(){try{localStorage.setItem(key(),JSON.stringify(S));}catch(e){}}
+var app=document.getElementById("app"),nav=document.getElementById("nav");
+function go(v){view=v;app.classList.remove("still");render();window.scrollTo(0,0);}
+function today(){return new Date().toISOString().slice(0,10);}
+function streak(){var n=0,d=new Date();for(;;){var k=d.toISOString().slice(0,10);if(S.days.indexOf(k)>-1){n++;d.setDate(d.getDate()-1);}else if(n===0&&k===today()){d.setDate(d.getDate()-1);}else break;}return n;}
+function count(t){var tot=0,dn=0;T[t].s.forEach(function(s,i){s[2].forEach(function(x,j){tot++;if((S.done[t]||{})[i+"-"+j])dn++;});});return[dn,tot];}
+function render(){authUI();
+ nav.innerHTML=[["home","Home"],["quiz","Quiz"],["tracks","Tracks"],["plan","My Plan"]].map(function(x){return'<button data-v="'+x[0]+'" class="'+(view===x[0]?"on":"")+'">'+x[1]+'</button>';}).join("");
+ nav.querySelectorAll("button").forEach(function(b){b.onclick=function(){if(b.dataset.v==="quiz"){qi=0;sc={B:0,K:0,C:0,P:0};}go(b.dataset.v);};});
+ ({home:home,quiz:quiz,tracks:tracks,plan:plan})[view]();
+}
+function home(){
+ app.innerHTML='<div class="card hero"><span class="pill">✦ Discover · Learn · Grow</span><h1>Discover what you’re great at. Then get great at it.</h1><p class="m">Take a 2-minute quiz, find your strength type, and follow a simple step-by-step plan to build real skills.</p><button class="btn" id="a">Take the quiz</button> <button class="btn alt" id="b">Browse tracks</button><div class="stats3"><div><b>4</b><span>Tracks</span></div><div><b>16</b><span>Steps</span></div><div><b>48</b><span>Tasks</span></div></div></div>'+
+ '<div class="card"><h3>How it works</h3><p class="m">1. Answer 7 questions. 2. Get your strength type. 3. Follow a 4-step roadmap and tick off tasks. 4. Earn badges and build a streak.</p></div>'+
+ (S.track?'<div class="card"><h3>Welcome back</h3><p class="m">Your '+T[S.track].n+' plan is '+Math.round(count(S.track)[0]/count(S.track)[1]*100)+'% done.</p><button class="btn" id="c">Continue</button></div>':'');
+ app.insertAdjacentHTML("beforeend",'<div class="feat"><div class="card"><div class="ic">🧭</div><h3>Discover</h3><p class="m">A 7-question quiz finds your natural strengths.</p></div><div class="card"><div class="ic">🚀</div><h3>Learn</h3><p class="m">Step-by-step roadmaps turn interests into real skills.</p></div><div class="card"><div class="ic">🏆</div><h3>Grow</h3><p class="m">Streaks, badges and progress tracking keep you moving.</p></div></div><div class="card"><h3>Explore the four tracks</h3><div class="grid">'+Object.keys(T).map(function(k){return '<button class="tr" data-k="'+k+'"><b>'+T[k].e+' '+T[k].n+'</b><span>'+T[k].tag+'</span></button>';}).join('')+'</div></div>');
+ app.querySelectorAll(".tr").forEach(function(b){b.onclick=function(){S.track=b.dataset.k;save();go("plan");};});
+ document.getElementById("a").onclick=function(){qi=0;sc={B:0,K:0,C:0,P:0};go("quiz");};
+ document.getElementById("b").onclick=function(){go("tracks");};
+ var c=document.getElementById("c");if(c)c.onclick=function(){go("plan");};
+}
+function quiz(){
+ if(qi>=Q.length){var k=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a];}),t=T[k[0]];
+  app.innerHTML='<div class="card"><div style="font-size:2.4rem">'+t.e+'</div><h2>You’re a '+t.n+'</h2><p>'+t.d+'</p><h3>Paths to explore</h3><ul>'+t.c.map(function(x){return"<li>"+x+"</li>";}).join("")+'</ul><p class="m" style="margin-top:10px">Your second strength: '+T[k[1]].n+'.</p><button class="btn" id="s">Start my '+t.n+' plan</button></div>';
+  document.getElementById("s").onclick=function(){S.track=k[0];save();go("plan");};return;}
+ var q=Q[qi];
+ app.innerHTML='<div class="card"><div class="bar"><i style="width:'+qi/Q.length*100+'%"></i></div><p class="m">Question '+(qi+1)+' of '+Q.length+'</p><p class="q">'+q[0]+'</p>'+q[1].map(function(o){return'<button class="opt" data-t="'+o[1]+'">'+o[0]+'</button>';}).join("")+'</div>';
+ app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){sc[b.dataset.t]++;qi++;quiz();};});
+}
+function tracks(){
+ app.innerHTML='<div class="card"><h2>Pick a track</h2><p class="m">Not sure yet? Try one. You can switch any time and your progress stays saved.</p><div class="grid">'+Object.keys(T).map(function(k){return'<button class="tr'+(S.track===k?" on":"")+'" data-k="'+k+'"><b>'+T[k].e+" "+T[k].n+'</b><span>'+T[k].tag+'</span></button>';}).join("")+'</div></div>';
+ app.querySelectorAll(".tr").forEach(function(b){b.onclick=function(){S.track=b.dataset.k;save();go("plan");};});
+}
+function plan(){
+ if(!S.track){app.innerHTML='<div class="card"><h2>No plan yet</h2><p class="m">Take the quiz or pick a track to get your roadmap.</p><button class="btn" id="q">Take the quiz</button> <button class="btn alt" id="t">Pick a track</button></div>';
+  document.getElementById("q").onclick=function(){qi=0;sc={B:0,K:0,C:0,P:0};go("quiz");};document.getElementById("t").onclick=function(){go("tracks");};return;}
+ var t=S.track,d=T[t],c=count(t),pct=Math.round(c[0]/c[1]*100),st=streak();
+ var bd=[["🌱","First step",c[0]>=1],["🔥","Halfway",pct>=50],["🏆","Track complete",pct===100],["⚡","3-day streak",st>=3]];
+ var h='<div class="card"><h2>'+d.e+" "+d.n+' roadmap</h2><div class="bar"><i style="width:'+pct+'%"></i></div><p class="m">'+c[0]+" of "+c[1]+' tasks done ('+pct+'%)</p><div class="stats"><div><b>'+st+'</b><span class="m">day streak</span></div><div><b>'+c[0]+'</b><span class="m">tasks</span></div></div></div>';
+ h+='<div class="card"><h3>Badges</h3><div class="badges">'+bd.map(function(b){return'<span class="bd'+(b[2]?" got":"")+'">'+b[0]+" "+b[1]+'</span>';}).join("")+'</div></div>';
+ d.s.forEach(function(s,i){h+='<div class="card"><h3>Step '+(i+1)+": "+s[0]+'</h3><p class="m">'+s[1]+'</p>'+s[2].map(function(x,j){var id=i+"-"+j,on=(S.done[t]||{})[id];return'<label><input type="checkbox" data-id="'+id+'"'+(on?" checked":"")+'><span class="'+(on?"done":"")+'">'+x+'</span></label>';}).join("")+'</div>';});
+ h+='<button class="btn alt" id="sw">Switch track</button>';
+ app.innerHTML=h;
+ app.querySelectorAll("input").forEach(function(b){b.onchange=function(){S.done[t]=S.done[t]||{};if(b.checked){S.done[t][b.dataset.id]=1;if(S.days.indexOf(today())<0)S.days.push(today());}else delete S.done[t][b.dataset.id];save();var y=window.scrollY,r=b.getBoundingClientRect(),ck=b.checked;app.classList.add("still");plan();window.scrollTo(0,y);if(ck)burst(r);};});
+ document.getElementById("sw").onclick=function(){go("tracks");};
+}
+function burst(r){var x=r.left+r.width/2,y=r.top+r.height/2,cs=["#8b5cf6","#38bdf8","#6366f1","#22d3ee"];for(var i=0;i<28;i++){var p=document.createElement("i"),a=i/28*6.28,d=50+Math.random()*70;p.className="pt";p.style.cssText="left:"+x+"px;top:"+y+"px;--dx:"+Math.cos(a)*d+"px;--dy:"+Math.sin(a)*d+"px;background:"+cs[i%4];document.body.appendChild(p);(function(q){setTimeout(function(){q.remove();},700);})(p);}}
+document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest(".btn,.opt,.tr,nav button");if(!b)return;var r=b.getBoundingClientRect(),z=Math.max(r.width,r.height),s=document.createElement("span");s.className="rip";s.style.cssText="width:"+z+"px;height:"+z+"px;left:"+(e.clientX-r.left-z/2)+"px;top:"+(e.clientY-r.top-z/2)+"px";b.appendChild(s);setTimeout(function(){s.remove();},600);});
+function authUI(){var a=document.getElementById("auth");if(!a)return;
+ if(U){a.innerHTML=(U.photoURL?'<img class="av" referrerpolicy="no-referrer" alt="">':'')+'<button class="btn alt sm" id="so">Sign out</button>';var im=a.querySelector("img");if(im)im.src=U.photoURL;document.getElementById("so").onclick=function(){NG.out();};}
+ else{a.innerHTML='<button class="btn sm" id="si">Sign in with Google</button>';document.getElementById("si").onclick=function(){if(window.NG)NG.signIn();else window.onAuthError("Sign-in is still loading. Try again in a moment.");};}}
+window.onAuthError=function(m){var e=document.getElementById("autherr");if(e){e.hidden=false;e.textContent=m;}};
+window.onAuth=function(u){var g=null;try{g=localStorage.getItem("nextgen");}catch(e){}U=u;load();if(u){try{if(!localStorage.getItem(key())&&g){localStorage.setItem(key(),g);load();}}catch(e){}}var e=document.getElementById("autherr");if(e)e.hidden=true;render();};
+render();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+var cfg={apiKey:"AIzaSyCRIiqxQmmnejLKybNCE3Dy_gOAhzNoU2U",authDomain:"nextgen-e9992.firebaseapp.com",projectId:"nextgen-e9992",storageBucket:"nextgen-e9992.firebasestorage.app",messagingSenderId:"361354446232",appId:"1:361354446232:web:5d1401e3c59b483f8dd7ed"};
+var auth=getAuth(initializeApp(cfg)),prov=new GoogleAuthProvider();
+window.NG={
+ signIn:function(){signInWithPopup(auth,prov).catch(function(e){
+  if(e.code==="auth/popup-blocked"){signInWithRedirect(auth,prov);}
+  else if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request"){
+   window.onAuthError(e.code==="auth/unauthorized-domain"?"This website address isn\u2019t authorized yet. In Firebase, open Authentication, Settings, Authorized domains and add it.":"Sign-in failed ("+e.code+"). Please try again.");}});},
+ out:function(){signOut(auth);}
+};
+onAuthStateChanged(auth,function(u){window.onAuth(u);});
+</script>
+</body>
+</html>
